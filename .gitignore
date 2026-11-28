@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+
+# run artefacts
+run/
+corpus/
+*.db
+*.db-wal
+*.db-shm
+ledger.jsonl

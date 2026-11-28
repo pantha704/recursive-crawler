@@ -1,0 +1,55 @@
+# A complete goal file. Copy to ./run/goal.toml and edit.
+# Every field below has a default; only `goal` is required.
+
+goal = "what mechanisms control the rate of ion migration in mixed-halide perovskites"
+
+# Lexical filter: page relevance, anchor ranking, and the offline extractor.
+# 8-15 terms. Include synonyms and mechanism words, never generic ones like "study".
+terms = [
+  "perovskite",
+  "ion migration",
+  "halide segregation",
+  "activation energy",
+  "photoinstability",
+  "phase segregation",
+  "mixed-halide",
+  "vacancy",
+]
+
+# --- crawl shape -----------------------------------------------------------
+max_depth = 4           # 2 reaches a field's primary sources; 3-4 follows citations
+max_pages = 500         # a ceiling, not a target
+per_page_link_cap = 120 # half on-topic anchors, half breadth
+host_delay = 1.0        # seconds between requests to one host; 0.5 earns 429s
+follow_people = true    # the second expansion axis
+keep_corpus = true      # set false for a ledger-only run
+min_page_chars = 500    # lower to ~300 for abstract-heavy corpora
+
+# Put real contact details in your user agent. Undeclared bots get throttled
+# far below a declared crawler's allowance — measured, see docs/FAILURES.md.
+user_agent = "recursive-crawler-framework/0.1 (+https://example.org/contact; research crawler)"
+
+# --- what to extract -------------------------------------------------------
+# Categories are data. The extractor emits whatever is declared here.
+# Good categories are mutually distinguishable: a random sentence should sort
+# into exactly one of them.
+
+[[categories]]
+name = "mechanism"
+description = "a physical or chemical process that causes or prevents the phenomenon"
+terms = ["migration", "segregation", "trapping", "recombination", "diffusion"]
+
+[[categories]]
+name = "measurement"
+description = "an experimental or computational technique used to observe or quantify it"
+terms = ["photoluminescence", "xrd", "tof-sims", "impedance", "dft", "nmr"]
+
+[[categories]]
+name = "material"
+description = "a composition, structure or additive with a measured effect"
+terms = ["composition", "additive", "grain", "passivation", "doping"]
+
+[[categories]]
+name = "open-question"
+description = "an explicitly unresolved question or contradiction in the literature"
+terms = ["unclear", "unknown", "remains", "controversial", "further work"]

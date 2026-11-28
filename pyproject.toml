@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recursive-crawler-framework"
+version = "0.1.0"
+description = "Goal-driven recursive crawler: expand link-to-link and person-to-person until convergence, then extract into user-defined categories."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "recursive-crawler contributors" }]
+keywords = ["crawler", "research", "knowledge-graph", "extraction", "graph-traversal"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = []
+
+[project.scripts]
+rcf = "rcf.cli:main"
+
+[tool.setuptools]
+packages = ["rcf"]
